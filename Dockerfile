@@ -1,4 +1,4 @@
-FROM golang:1.27.0-alpine3.24 AS build
+FROM golang:1.27.5-alpine3.24 AS build
 
 WORKDIR /app
 COPY go.* ./
@@ -7,7 +7,7 @@ RUN go mod download
 COPY . .
 RUN go get -d -v && GOOS=linux GOARCH=amd64 go build -v
 
-FROM alpine:3.24 AS run
+FROM alpine:3.25 AS run
 
 RUN apk add --no-cache tzdata
 ENV TZ=Europe/Berlin
